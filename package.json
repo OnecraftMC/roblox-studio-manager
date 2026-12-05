@@ -1,0 +1,21 @@
+{
+  "name": "@onecraftmc/roblox-studio-manager",
+  "version": "0.2.0",
+  "description": "Menyambungkan agen ke Roblox Studio lewat MCP resmi Studio, mendokumentasikan 41 tool-nya, lalu memandu membuat, mengubah, menguji, dan mengelola place.",
+  "keywords": [
+    "ohmygame-plugin"
+  ],
+  "files": [
+    ".ohmygame-plugin",
+    "assets",
+    "mcp",
+    "skills"
+  ],
+  "scripts": {
+    "check": "ohmygame-plugin check",
+    "pack": "ohmygame-plugin pack"
+  },
+  "devDependencies": {
+    "@ohmygame/plugin-cli": "^2.39.0"
+  }
+}
