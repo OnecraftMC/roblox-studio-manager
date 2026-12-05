@@ -1,0 +1,211 @@
+{
+  "$schema": "https://www.ohmygame.ai/schema/plugin-2.json",
+  "id": "onecraftmc/roblox-studio-manager",
+  "version": "0.2.0",
+  "engines": {
+    "ohmygame-api": "^2.39.0"
+  },
+  "displayName": "Roblox Studio MCP",
+  "description": "Menyambungkan agen ke Roblox Studio lewat MCP resmi Studio, mendokumentasikan 41 tool-nya, lalu memandu membuat, mengubah, menguji, dan mengelola place.",
+  "longDescription": "Plugin ini menyalakan MCP server yang sudah tertanam di Roblox Studio, jadi agen langsung bisa membaca DataModel, mengedit Luau, menjalankan playtest, mengambil screenshot, membuat aset, dan memakai Open Cloud. Dokumentasi setiap tool ada di dalamnya: seluruh parameter, nilai kembali, dan jebakan yang perlu dihindari. Ada panduan koneksi langkah demi langkah — termasuk izin HTTP requests di Experience Settings → Security, izin MCP, dan place yang harus tersimpan — serta diagnosis yang jelas ketika Studio belum tersambung. Workflow pembuatan game, audit, pengujian, aset, dan Open Cloud melengkapinya.",
+  "examples": [
+    "Hubungkan agen ke Roblox Studio saya, lalu laporkan place yang sedang terbuka dan statusnya.",
+    "Jelaskan parameter dan contoh pemakaian tool execute_luau, multi_edit, dan search_asset.",
+    "Buat game platformer 3D lengkap dengan level, checkpoint, UI, dan playtest di Roblox Studio.",
+    "Audit struktur game ini, perbaiki bug Luau, lalu uji semua alur utama.",
+    "Tambahkan sistem coin, leaderboard, game pass, dan produk developer lewat Roblox Open Cloud."
+  ],
+  "icon": "./assets/plugin-icon-342f8c81e18d944f2d6b7e61dd564cb5d3ddeefbaad8b47f32643773cbe18d08.png",
+  "categories": [
+    "integration",
+    "agent"
+  ],
+  "keywords": [
+    "roblox",
+    "studio",
+    "mcp",
+    "luau",
+    "playtest"
+  ],
+  "activation": "project",
+  "capabilities": {
+    "processes": [
+      "node",
+      "cmd.exe"
+    ]
+  },
+  "configuration": {},
+  "contributes": {
+    "skills": "./skills/",
+    "mcpServers": [
+      {
+        "id": "studio",
+        "title": "Roblox Studio",
+        "command": "node",
+        "args": [
+          "./mcp/studio-mcp.mjs"
+        ],
+        "tools": [
+          "list_roblox_studios",
+          "get_studio_state",
+          "search_game_tree",
+          "inspect_instance",
+          "script_read",
+          "script_search",
+          "script_grep",
+          "multi_edit",
+          "execute_luau",
+          "save_place",
+          "list_plugin_actions",
+          "open_plugin",
+          "subagent",
+          "submit_feedback",
+          "start_stop_play",
+          "get_console_output",
+          "screen_capture",
+          "video_capture",
+          "character_navigation",
+          "user_keyboard_input",
+          "user_mouse_input",
+          "generate_scene",
+          "generate_mesh",
+          "generate_texture",
+          "generate_material",
+          "generate_procedural_model",
+          "wait_job_finished",
+          "generate_avatar",
+          "auto_setup_avatar",
+          "segment_mesh",
+          "generate_animation",
+          "search_asset",
+          "insert_asset",
+          "upload_image",
+          "store_image",
+          "list_roblox_skills",
+          "get_roblox_skill",
+          "create_skill",
+          "edit_skill",
+          "http_get",
+          "open_cloud_invoke"
+        ],
+        "timeoutSeconds": 1800,
+        "setup": "Buka Roblox Studio, lalu Assistant → … → Manage MCP Servers → aktifkan \"Enable Studio as MCP server\". Nyalakan juga Allow HTTP Requests di Experience Settings → Security.",
+        "docs": "https://create.roblox.com/docs/studio/mcp"
+      }
+    ],
+    "commands": [
+      {
+        "id": "roblox-connect",
+        "title": "Hubungkan Roblox Studio",
+        "slash": "roblox-connect",
+        "slots": [
+          {
+            "slot": "composer.slash"
+          }
+        ],
+        "run": {
+          "prompt": "Pakai Skill roblox-studio untuk menyambungkan agen ke Roblox Studio. Periksa daftar instance dan state Studio, lalu jalankan checklist di references/setup.md: MCP server aktif di Studio, izin HTTP requests di Experience Settings → Security, izin MCP, dan place sudah tersimpan. Laporkan apa yang sudah benar dan apa yang masih harus dilakukan pemilik game; jangan mengubah place sebelum koneksi terbukti.",
+          "skill": "roblox-studio"
+        }
+      },
+      {
+        "id": "roblox-status",
+        "title": "Status Roblox Studio",
+        "slash": "roblox-status",
+        "slots": [
+          {
+            "slot": "composer.slash"
+          }
+        ],
+        "run": {
+          "prompt": "Pakai Skill roblox-studio untuk melaporkan status Roblox Studio yang terhubung: instance yang terbuka, mode Edit atau Play, place id dan universe id, jumlah script, dan ringkasan isi Workspace. Hanya baca, jangan mengubah atau menyimpan apa pun.",
+          "skill": "roblox-studio"
+        }
+      },
+      {
+        "id": "roblox-tool",
+        "title": "Dokumentasi Tool Roblox",
+        "slash": "roblox-tool",
+        "slots": [
+          {
+            "slot": "composer.slash"
+          }
+        ],
+        "run": {
+          "prompt": "Pakai Skill roblox-studio untuk menjelaskan tool Roblox Studio yang saya tanyakan. Baca references/tools-core.md, tools-playtest.md, tools-assets.md, atau tools-platform.md sesuai kelompoknya, lalu tampilkan fungsi, tabel parameter wajib dan opsional, nilai yang dikembalikan, dan satu contoh pemanggilan yang benar.",
+          "skill": "roblox-studio"
+        }
+      },
+      {
+        "id": "roblox-create",
+        "title": "Buat Game Roblox",
+        "slash": "roblox-create",
+        "slots": [
+          {
+            "slot": "composer.slash"
+          }
+        ],
+        "run": {
+          "prompt": "Gunakan Skill roblox-studio untuk merancang dan membangun game Roblox di Studio yang terhubung. Mulai dari pemeriksaan instance, Skill Roblox yang relevan, dan struktur place saat ini; pertahankan sistem yang sudah ada, buat perubahan bertahap, lalu playtest dan verifikasi hasilnya.",
+          "skill": "roblox-studio"
+        }
+      },
+      {
+        "id": "roblox-manage",
+        "title": "Kelola Game Roblox",
+        "slash": "roblox-manage",
+        "slots": [
+          {
+            "slot": "composer.slash"
+          }
+        ],
+        "run": {
+          "prompt": "Gunakan Skill roblox-studio untuk mengaudit dan mengelola game Roblox Studio yang terhubung: petakan hierarchy dan kode, identifikasi masalah, terapkan perbaikan yang diperlukan dengan perubahan minimal, uji, dan laporkan hasil tanpa memublikasikan game.",
+          "skill": "roblox-studio"
+        }
+      },
+      {
+        "id": "roblox-test",
+        "title": "Uji dan Debug Roblox",
+        "slash": "roblox-test",
+        "slots": [
+          {
+            "slot": "composer.slash"
+          }
+        ],
+        "run": {
+          "prompt": "Gunakan Skill roblox-studio untuk playtest dan debug game Roblox. Reproduksi alur yang diminta dengan input yang relevan, periksa console, ambil screenshot atau video bila diperlukan, perbaiki akar masalah, lalu lakukan regresi test.",
+          "skill": "roblox-studio"
+        }
+      },
+      {
+        "id": "roblox-assets",
+        "title": "Buat dan Impor Aset Roblox",
+        "slash": "roblox-assets",
+        "slots": [
+          {
+            "slot": "composer.slash"
+          }
+        ],
+        "run": {
+          "prompt": "Gunakan Skill roblox-studio untuk membuat atau mengimpor aset Roblox Studio: scene, model prosedural, mesh, material, tekstur, avatar, animasi, aset Creator Store, atau aset milik creator. Pilih tool yang sesuai, periksa hasil secara visual, dan hormati izin aset.",
+          "skill": "roblox-studio"
+        }
+      },
+      {
+        "id": "roblox-open-cloud",
+        "title": "Kelola Open Cloud Roblox",
+        "slash": "roblox-open-cloud",
+        "slots": [
+          {
+            "slot": "composer.slash"
+          }
+        ],
+        "run": {
+          "prompt": "Gunakan Skill roblox-studio untuk mengelola Roblox melalui Open Cloud. Baca dokumentasi endpoint saat ini, gunakan scope yang tepat dan tanpa kredensial manual, konfirmasi perubahan berisiko, lalu verifikasi respons dan hasil akhirnya.",
+          "skill": "roblox-studio"
+        }
+      }
+    ]
+  }
+}
