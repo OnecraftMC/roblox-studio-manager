@@ -13,11 +13,11 @@ This plugin starts that process for the agent:
 | Windows | `%LOCALAPPDATA%\Roblox\mcp.bat` |
 | macOS | `/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP` |
 
-`mcp/studio-mcp.mjs` resolves the path, starts it, and passes stdio through.
-If the file is missing, it still answers MCP and every tool call returns the
-setup steps, so the failure is readable instead of a dead connection. The
-standard path is checked first; a `ROBLOX_MCP_PATH` environment variable, when
-the app passes one, wins over it.
+OhMyGame runs the Studio MCP binary directly via `host.mcp` (resolving
+`mcp.bat` on Windows and `StudioMCP` on macOS). When Studio is installed in a
+non-standard location, configure the path with
+`omg plugin program roblox-studio-manager studio-mcp <path>`. If the binary is
+not found, every command returns these setup steps directly.
 
 ## What the person must set up in Studio
 
@@ -53,7 +53,7 @@ right place.
 | Symptom | Cause | What to do |
 | --- | --- | --- |
 | Studio tools missing from the tool list | The plugin is off for this project, or the server failed to start | Turn the plugin on for the project; check the plugin's settings page for the MCP server status |
-| Every tool returns the setup steps | `mcp.bat` / `StudioMCP` not found | Update Studio; the file appears with a current install in the standard location |
+| Every tool returns the setup steps | `mcp.bat` / `StudioMCP` not found | Update Studio in the standard location, or set a custom path with `omg plugin program roblox-studio-manager studio-mcp <path>` |
 | Server starts, then exits at once | **Enable Studio as MCP server** is off | Enable it in Manage MCP Servers, then retry |
 | `list_roblox_studios` returns an empty list | Studio is open but not attached | Restart Studio and the conversation; confirm the toggle is still on |
 | Tools work, `http_get` or uploads fail | **Allow HTTP Requests** is off, or the host is not on the allowlist | Enable it in Security, add the host to the MCP HTTP allowlist |

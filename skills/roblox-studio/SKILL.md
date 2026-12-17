@@ -5,12 +5,29 @@ description: Connects the agent to the Roblox Studio MCP server this plugin star
 
 # Roblox Studio
 
-This plugin starts the MCP server built into Roblox Studio, so its tools are
-already in the agent's tool list. Names may carry the server prefix, such as
-`studio_execute_luau` or `connection-roblox-studio_execute_luau`. Pick one
-prefix and stay with it for the task; never mix results from two servers.
+This OhMyGame v3 plugin bridges the MCP server built into Roblox Studio through
+three catalog commands (`omg roblox-studio-manager ...`):
 
-Tool names below are written without the prefix.
+- `omg roblox-studio-manager status` — check local Studio MCP binary discovery
+  and list connected Roblox Studio instances (pass `--no-connect` to check the
+  local binary path only).
+- `omg roblox-studio-manager tools` — inspect all live tools and input schemas
+  exposed by Roblox Studio's MCP server.
+- `omg roblox-studio-manager tool <tool_name> --arguments '{...}'` — invoke any
+  of the 41 Studio MCP tools below (omit `--arguments` when no arguments are
+  needed, e.g. `omg roblox-studio-manager tool list_roblox_studios`; pass
+  `--timeout-seconds <n>` up to `1800` for slow asset generation or captures).
+  Any image returned by `screen_capture` is saved automatically to the project's
+  plugin media folder.
+- Custom Studio binary path (if installed outside the default location):
+  `omg plugin program roblox-studio-manager studio-mcp <path>`
+
+In MCP-enabled coding agents, the same commands are also available as the
+`roblox_studio_manager_status`, `roblox_studio_manager_tools`, and
+`roblox_studio_manager_tool` tools.
+
+Tool names below are the `<tool_name>` values passed to
+`omg roblox-studio-manager tool <tool_name> --arguments '{...}'`.
 
 ## Before the first Studio call
 
