@@ -1,0 +1,48 @@
+{
+  "name": "roblox-studio-manager",
+  "displayName": {
+    "en": "Roblox Studio MCP",
+    "id": "Roblox Studio MCP"
+  },
+  "version": "0.3.0",
+  "description": {
+    "en": "Connects agents to Roblox Studio via Studio's official MCP server, documents all 41 tools, and guides building, editing, playtesting, and managing places.",
+    "id": "Menyambungkan agen ke Roblox Studio lewat MCP resmi Studio, mendokumentasikan 41 tool-nya, lalu memandu membuat, mengubah, menguji, dan mengelola place."
+  },
+  "about": {
+    "en": "Bridges Roblox Studio's built-in stdio MCP server so OhMyGame agents can read the DataModel, edit Luau scripts, run playtests, capture viewport screenshots, generate 3D assets, and invoke Roblox Open Cloud. Includes full reference documentation for all 41 Studio MCP tools (parameters, return values, and pitfalls), step-by-step setup and security checklists (Allow HTTP Requests, MCP Permissions, saved place requirements), clear diagnostics when Studio is disconnected, and workflows for building, auditing, debugging, assets, and Open Cloud.",
+    "id": "Plugin ini menyalakan MCP server yang sudah tertanam di Roblox Studio, jadi agen langsung bisa membaca DataModel, mengedit Luau, menjalankan playtest, mengambil screenshot, membuat aset, dan memakai Open Cloud. Dokumentasi setiap tool ada di dalamnya: seluruh parameter, nilai kembali, dan jebakan yang perlu dihindari. Ada panduan koneksi langkah demi langkah — termasuk izin HTTP requests di Experience Settings → Security, izin MCP, dan place yang harus tersimpan — serta diagnosis yang jelas ketika Studio belum tersambung. Workflow pembuatan game, audit, pengujian, aset, dan Open Cloud melengkapinya."
+  },
+  "homepage": "https://create.roblox.com/docs/studio/mcp",
+  "icon": "assets/plugin-icon-342f8c81e18d944f2d6b7e61dd564cb5d3ddeefbaad8b47f32643773cbe18d08.png",
+  "categories": ["engine", "integration"],
+  "try": [
+    {
+      "en": "Connect to my Roblox Studio and report the open place and its current status.",
+      "id": "Hubungkan agen ke Roblox Studio saya, lalu laporkan place yang sedang terbuka dan statusnya."
+    },
+    {
+      "en": "Build a 3D platformer in Roblox Studio with levels, checkpoints, UI, and a playtest.",
+      "id": "Buat game platformer 3D lengkap dengan level, checkpoint, UI, dan playtest di Roblox Studio."
+    },
+    {
+      "en": "Audit this Roblox game's structure, fix Luau bugs, and playtest all main flows.",
+      "id": "Audit struktur game ini, perbaiki bug Luau, lalu uji semua alur utama."
+    }
+  ],
+  "programs": {
+    "studio-mcp": {
+      "about": {
+        "en": "Roblox Studio built-in MCP server (mcp.bat on Windows, StudioMCP on macOS)",
+        "id": "MCP server bawaan Roblox Studio (mcp.bat di Windows, StudioMCP di macOS)"
+      },
+      "find": [
+        "~/AppData/Local/Roblox/mcp.bat",
+        "/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP",
+        "~/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP"
+      ]
+    }
+  },
+  "skills": "skills",
+  "entries": "./entries.mjs"
+}
